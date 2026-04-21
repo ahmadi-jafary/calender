@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ps-AF">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>گاه‌نمای خورشیدی ۱۴۰۵ | Solar Hijri with Gregorian Months</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Vazirmatn', system-ui, -apple-system, 'Tahoma', sans-serif;
+            background: linear-gradient(145deg, #0b2b44 0%, #123e6a 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+        }
+
+        .calendar-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            backdrop-filter: blur(2px);
+        }
+
+        h1 {
+            text-align: center;
+            color: #f9f3e2;
+            font-size: 2.4rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            text-shadow: 0 6px 14px rgba(0,0,0,0.25);
+            margin-bottom: 0.4rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #e9e2c7;
+            font-size: 1.3rem;
+            font-weight: 400;
+            background: rgba(255,248,225,0.12);
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 2rem auto;
+            padding: 0.4rem 1.8rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            letter-spacing: 1px;
+        }
+
+        .year-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .month-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 2rem;
+            padding: 1.2rem 1rem 1.4rem 1rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.6);
+            transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(255,245,215,0.7);
+        }
+
+        .month-card.spring {
+            background: linear-gradient(135deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.45) 100%),
+                        url('image/spring.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .month-card.spring .month-title,
+        .month-card.spring .month-title-fa {
+            color: #2d5a27;
+            text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+        }
+
+        .month-card.spring .gregorian-range {
+            background: rgba(45, 90, 39, 0.15);
+            color: #2d5a27;
+        }
+
+        .month-card.summer {
+            background: linear-gradient(135deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.45) 100%),
+                        url('image/summer.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .month-card.summer .month-title,
+        .month-card.summer .month-title-fa {
+            color: #b3541e;
+            text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+        }
+
+        .month-card.summer .gregorian-range {
+            background: rgba(179, 84, 30, 0.15);
+            color: #b3541e;
+        }
+
+        .month-card.fall {
+            background: linear-gradient(135deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.45) 100%),
+                        url('image/fall.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .month-card.fall .month-title,
+        .month-card.fall .month-title-fa {
+            color: #8b4513;
+            text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+        }
+
+        .month-card.fall .gregorian-range {
+            background: rgba(139, 69, 19, 0.15);
+            color: #8b4513;
+        }
+
+        .month-card.winter {
+            background: linear-gradient(135deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.45) 100%),
+                        url('image/wenter.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .month-card.winter .month-title,
+        .month-card.winter .month-title-fa {
+            color: #1a3a5c;
+            text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+        }
+
+        .month-card.winter .gregorian-range {
+            background: rgba(26, 58, 92, 0.2);
+            color: #1a3a5c;
+        }
+
+        /* Hover effect disabled */
+
+        .month-title {
+            text-align: center;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #1f4e6e;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #1f4e6e, #2c6288);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.1rem;
+        }
+
+        .month-title-fa {
+            text-align: center;
+            font-family: 'Segoe UI', 'Tahoma', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #b26b2c;
+            background: #fff1e0;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 0.3rem auto;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+        }
+
+        /* gregorian month range hint */
+        .gregorian-range {
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #4a6f8f;
+            background: #eef3fc;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 0.8rem auto;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            letter-spacing: 0.3px;
+            backdrop-filter: blur(2px);
+        }
+
+        .week-header {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            margin: 0.5rem 0 0.6rem 0;
+            background: #f0f4f9;
+            padding: 0.5rem 0;
+            border-radius: 28px;
+        }
+
+        .weekday-label {
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #2b5f8a;
+            letter-spacing: 0.4px;
+        }
+
+        .weekday-label.friday-label {
+            color: #c94f2b;
+            background: rgba(233, 100, 58, 0.1);
+            border-radius: 20px;
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            margin-top: 0.3rem;
+        }
+
+        .day-cell {
+            aspect-ratio: 1 / 1;
+            background: #fefcf7;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #1f3b4a;
+            transition: all 0.18s ease;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            border: 1px solid #ece5d8;
+            position: relative;
+        }
+
+        .day-number {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1c4c6e;
+        }
+
+        .day-cell.friday {
+            background: #fff2e0;
+            border-color: #f7d9b5;
+        }
+        .day-cell.friday .day-number {
+            color: #c95a0f;
+        }
+
+        .day-cell.today {
+            background: #e4583c !important;
+            border: none;
+            box-shadow: 0 0 0 2px #ffffff, 0 8px 18px rgba(228, 88, 60, 0.4);
+            transform: scale(1.02);
+        }
+        .day-cell.today .day-number {
+            color: white !important;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .day-cell.active-day {
+            background: #2c7cb6 !important;
+            border-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(44,124,182,0.5);
+        }
+        .day-cell.active-day .day-number {
+            color: white !important;
+        }
+
+        .day-cell:active {
+            transform: scale(0.96);
+        }
+
+        .day-cell.empty-cell {
+            background: #f6f2ea;
+            opacity: 0.55;
+            cursor: default;
+            box-shadow: none;
+            border: 1px solid #ece2d4;
+        }
+        .day-cell.empty-cell:active {
+            transform: none;
+        }
+
+        @keyframes softPulse {
+            0% { box-shadow: 0 0 0 0 rgba(228, 88, 60, 0.6); }
+            70% { box-shadow: 0 0 0 8px rgba(228, 88, 60, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(228, 88, 60, 0); }
+        }
+        .day-cell.today {
+            animation: softPulse 1.8s infinite;
+        }
+
+        @media (max-width: 780px) {
+            body { padding: 1.2rem; }
+            .year-grid { gap: 1.2rem; }
+            .month-card { padding: 1rem 0.8rem; }
+            .day-cell { border-radius: 14px; }
+            .day-number { font-size: 0.9rem; }
+            .weekday-label { font-size: 0.6rem; }
+        }
+
+        @media (max-width: 520px) {
+            .month-title { font-size: 1.3rem; }
+            .days-grid { gap: 4px; }
+            .day-number { font-size: 0.8rem; }
+            .gregorian-range { font-size: 0.65rem; }
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 2.8rem;
+            color: #ddddcc;
+            font-size: 0.85rem;
+            background: rgba(0,0,0,0.2);
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0.4rem 1.4rem;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+        .day-cell:hover:not(.empty-cell):not(.today):not(.active-day) {
+            background: #e6f0fa;
+            transform: scale(1.02);
+            border-color: #c2d6e8;
+        }
+    </style>
+</head>
+<body>
+<div class="calendar-wrapper">
+    <div class="year-grid" id="dynamicCalendar"></div>
+</div>
+
+<script>
+    (function() {
+        // ---------- Solar Hijri months + Gregorian mapping for each Persian month (year 1405) ----------
+        const monthsData = [
+{ nameEn: "Hamal", nameFa: "حمل", days: 31, gregorianLabel: "Mar • Apr" },
+            { nameEn: "Saur", nameFa: "ثور", days: 31, gregorianLabel: "Apr • May" },
+            { nameEn: "Jawza", nameFa: "جوزا", days: 31, gregorianLabel: "May • Jun" },
+            { nameEn: "Saratan", nameFa: "سرطان", days: 31, gregorianLabel: "Jun • Jul" },
+            { nameEn: "Asad", nameFa: "اسد", days: 31, gregorianLabel: "Jul • Aug" },
+            { nameEn: "Sunbula", nameFa: "سنبله", days: 31, gregorianLabel: "Aug • Sep" },
+            { nameEn: "Mizan", nameFa: "میزان", days: 30, gregorianLabel: "Sep • Oct" },
+            { nameEn: "Aqrab", nameFa: "عقرب", days: 30, gregorianLabel: "Oct • Nov" },
+            { nameEn: "Qaws", nameFa: "قوس", days: 30, gregorianLabel: "Nov • Dec" },
+            { nameEn: "Jaddi", nameFa: "جدی", days: 30, gregorianLabel: "Dec • Jan" },
+            { nameEn: "Dalwa", nameFa: "دلو", days: 30, gregorianLabel: "Jan • Feb" },
+            { nameEn: "Hut", nameFa: "حوت", days: 29, gregorianLabel: "Feb • Mar" }
+        ];
+
+        // ---- Accurate Gregorian mapping for 1 Farvardin 1405 = March 21, 2026 (Saturday) ----
+        function getWeekdayForDate(year, month, day) {
+            const date = new Date(year, month, day);
+            let wd = date.getDay();  // 0=Sunday ... 6=Saturday
+            // map to: 0=Saturday, 1=Sunday, 2=Monday, 3=Tuesday, 4=Wednesday, 5=Thursday, 6=Friday
+            if (wd === 0) return 1;      // Sunday -> index 1
+            if (wd === 6) return 0;      // Saturday -> index 0
+            return wd;
+        }
+        
+        const START_GREG_YEAR = 2026;
+        const START_GREG_MONTH = 2;   // March
+        const START_GREG_DAY = 21;
+        let baseWeekday = getWeekdayForDate(START_GREG_YEAR, START_GREG_MONTH, START_GREG_DAY); // should be 0 (Saturday)
+        
+        function getFirstWeekdayOfMonth(monthIdx) {
+            let cumulativeDays = 0;
+            for (let i = 0; i < monthIdx; i++) {
+                cumulativeDays += monthsData[i].days;
+            }
+            return (baseWeekday + cumulativeDays) % 7;
+        }
+        
+        // ---------- Determine current date in Solar Hijri (1405 only) for Today highlight ----------
+        function getCurrentSolarHijriDate() {
+            const todayGreg = new Date();
+            const start1405 = new Date(2026, 2, 21);  // March 21 2026
+            const start1406 = new Date(2027, 2, 21);  // March 21 2027
+            const start1404 = new Date(2025, 2, 21);  // March 21 2025
+            
+            let currentSHYear = 1405;
+            if (todayGreg >= start1406) {
+                currentSHYear = 1406;
+            } else if (todayGreg < start1405) {
+                currentSHYear = 1404;
+            } else {
+                currentSHYear = 1405;
+            }
+            
+            if (currentSHYear !== 1405) return null;
+            
+            const diffMs = todayGreg - start1405;
+            const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            let remaining = diffDays;
+            for (let i = 0; i < monthsData.length; i++) {
+                const monthDays = monthsData[i].days;
+                if (remaining < monthDays) {
+                    return { month: i, day: remaining + 1 };
+                }
+                remaining -= monthDays;
+            }
+            // edge: last day of Hut (29)
+            if (remaining === 0) return { month: 11, day: monthsData[11].days };
+            return null;
+        }
+        
+        const activeToday = getCurrentSolarHijriDate();  // { month, day } or null
+        const calendarContainer = document.getElementById("dynamicCalendar");
+        const weekdayLabels = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
+        const isFridayIndex = 5;
+        
+        // Build complete calendar with Gregorian month labels
+        function buildCalendar() {
+            calendarContainer.innerHTML = '';
+            
+            for (let monthIdx = 0; monthIdx < monthsData.length; monthIdx++) {
+                const month = monthsData[monthIdx];
+                const monthDaysCount = month.days;
+                const firstWeekday = getFirstWeekdayOfMonth(monthIdx);
+                
+                const monthCard = document.createElement('div');
+                let seasonClass = '';
+                if (monthIdx < 3) seasonClass = ' spring';
+                else if (monthIdx < 6) seasonClass = ' summer';
+                else if (monthIdx < 9) seasonClass = ' fall';
+                else seasonClass = ' winter';
+                monthCard.className = 'month-card' + seasonClass;
+                
+                // English & Persian titles
+                const titleEn = document.createElement('div');
+                titleEn.className = 'month-title';
+                titleEn.innerText = month.nameEn;
+                monthCard.appendChild(titleEn);
+                
+                const titleFa = document.createElement('div');
+                titleFa.className = 'month-title-fa';
+                titleFa.innerText = month.nameFa;
+                monthCard.appendChild(titleFa);
+                
+                // Gregorian range label
+                const gregRange = document.createElement('div');
+                gregRange.className = 'gregorian-range';
+                gregRange.innerText = month.gregorianLabel;
+                monthCard.appendChild(gregRange);
+                
+                // Week header
+                const weekHeader = document.createElement('div');
+                weekHeader.className = 'week-header';
+                for (let w = 0; w < 7; w++) {
+                    const wLabel = document.createElement('div');
+                    wLabel.className = 'weekday-label';
+                    wLabel.innerText = weekdayLabels[w];
+                    if (w === isFridayIndex) wLabel.classList.add('friday-label');
+                    weekHeader.appendChild(wLabel);
+                }
+                monthCard.appendChild(weekHeader);
+                
+                const daysGrid = document.createElement('div');
+                daysGrid.className = 'days-grid';
+                
+                let dayCounter = 1;
+                const totalCells = 42;
+                
+                for (let i = 0; i < totalCells; i++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'day-cell';
+                    
+                    if (i >= firstWeekday && dayCounter <= monthDaysCount) {
+                        const dayNum = dayCounter;
+                        const spanNum = document.createElement('span');
+                        spanNum.className = 'day-number';
+                        spanNum.innerText = dayNum;
+                        cell.appendChild(spanNum);
+                        
+                        const cellWeekday = (firstWeekday + dayNum - 1) % 7;
+                        if (cellWeekday === isFridayIndex) {
+                            cell.classList.add('friday');
+                        }
+                        
+                        if (activeToday && activeToday.month === monthIdx && activeToday.day === dayNum) {
+                            cell.classList.add('today');
+                        }
+                        
+                        // click handler for active day (smart)
+                        cell.addEventListener('click', (function(ev) {
+                            return function() {
+                                document.querySelectorAll('.day-cell.active-day').forEach(ac => ac.classList.remove('active-day'));
+                                ev.currentTarget.classList.add('active-day');
+                            };
+                        })(cell));
+                        
+                        dayCounter++;
+                    } else {
+                        cell.classList.add('empty-cell');
+                        cell.style.cursor = 'default';
+                        const blankSpan = document.createElement('span');
+                        blankSpan.style.opacity = '0';
+                        blankSpan.innerText = '·';
+                        cell.appendChild(blankSpan);
+                    }
+                    daysGrid.appendChild(cell);
+                }
+                monthCard.appendChild(daysGrid);
+                calendarContainer.appendChild(monthCard);
+            }
+        }
+        
+        buildCalendar();
+        
+        // show info if today outside 1405
+        if (!activeToday) {
+            const infoMsg = document.createElement('div');
+            infoMsg.style.textAlign = 'center';
+            infoMsg.style.marginTop = '1rem';
+            infoMsg.style.color = '#ffefcf';
+            infoMsg.style.fontSize = '0.85rem';
+            infoMsg.style.backgroundColor = 'rgba(0,0,0,0.25)';
+            infoMsg.style.padding = '0.4rem';
+            infoMsg.style.borderRadius = '40px';
+            infoMsg.style.width = 'fit-content';
+            infoMsg.style.marginInline = 'auto';
+            infoMsg.innerText = '📆 امروز در سال ۱۴۰۵ نیست، اما تقویم کامل شمسی با ماه‌های میلادی قابل استفاده است.';
+            calendarContainer.parentNode.insertBefore(infoMsg, calendarContainer.nextSibling);
+        }
+        
+        // Update subtitle to show current year + extra
+        const yearSpan = document.querySelector('.subtitle');
+        if (yearSpan) yearSpan.innerHTML = `۱۴۰۵ · هجری خورشیدی | ${new Date().getFullYear()} میلادی`;
+        
+        // Smooth scroll to today if exists inside 1405 (enhanced UX)
+        if (activeToday) {
+            setTimeout(() => {
+                const todayElem = document.querySelector('.day-cell.today');
+                if (todayElem) {
+                    todayElem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    todayElem.classList.add('active-day');
+                }
+            }, 180);
+        }
+        // extra intelligent: tooltip style on hover shows gregorian approx? not needed, but we provide elegant range
+        // All months now show Gregorian equivalent clearly.
+    })();
+</script>
+</body>
+</html>
